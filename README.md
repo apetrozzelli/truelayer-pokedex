@@ -9,7 +9,7 @@ The project aims at documenting the process and the decisions I made through [Ar
 
 You can also use GitHub Codespaces to contribute to the project clicking on the badge below:
 
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/apetrozzelli/jaus?quickstart=1)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/apetrozzelli/truelayer-pokedex?quickstart=1)
 
 ## Preparation steps
 
