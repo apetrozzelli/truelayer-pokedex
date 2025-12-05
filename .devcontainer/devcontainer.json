@@ -39,7 +39,8 @@
 		"vscode": {
 			"extensions": [
 				"ms-azuretools.vscode-containers",
-				"vscjava.vscode-java-pack"
+				"vscjava.vscode-java-pack",
+				"vmware.vscode-boot-dev-pack"
 			],
 			"settings": {}
 		}
