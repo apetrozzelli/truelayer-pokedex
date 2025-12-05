@@ -23,3 +23,4 @@ gh repo create
 
 3. Setup the project and document it
 
+4. Let the AI agents do their magic!
