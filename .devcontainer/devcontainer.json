@@ -24,7 +24,8 @@
 			"installMaven": "true",
 			"mavenVersion": "3.9.11"
 		},
-		"ghcr.io/devcontainers-extra/features/springboot-sdkman:2": {}
+		"ghcr.io/devcontainers-extra/features/springboot-sdkman:2": {},
+		"ghcr.io/devcontainers/features/github-cli:1": {}
 	},
 	// Use this environment variable if you need to bind mount your local source code into a new container.
 	"remoteEnv": {

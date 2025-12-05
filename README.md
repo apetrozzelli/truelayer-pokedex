@@ -24,3 +24,8 @@ gh repo create
 3. Setup the project and document it
 
 4. Let the AI agents do their magic!
+
+    * remember to perform the login command in the VSCode Terminal in order to interact with GitHub APIs through the command line within the dev container:
+    ```
+    gh auth login
+    ```
