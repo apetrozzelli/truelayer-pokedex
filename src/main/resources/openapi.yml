@@ -1,0 +1,76 @@
+openapi: 3.0.3
+info:
+  title: TrueLayer Pokedex API
+  description: A fun Pokedex API that returns Pokemon information with translated descriptions.
+  version: 1.0.0
+servers:
+  - url: http://localhost:5000
+    description: Local Development Server
+paths:
+  /pokemon/{name}:
+    get:
+      summary: Get basic Pokemon information
+      operationId: getPokemon
+      parameters:
+        - name: name
+          in: path
+          description: The name of the Pokemon
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pokemon'
+        '404':
+          description: Pokemon not found
+  /pokemon/translated/{name}:
+    get:
+      summary: Get translated Pokemon information
+      operationId: getTranslatedPokemon
+      description: Returns Pokemon information with a fun translation of the description (Yoda or Shakespeare) based on habitat and legendary status.
+      parameters:
+        - name: name
+          in: path
+          description: The name of the Pokemon
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pokemon'
+        '404':
+          description: Pokemon not found
+components:
+  schemas:
+    Pokemon:
+      type: object
+      properties:
+        name:
+          type: string
+          description: The Pokemon's name
+          example: mewtwo
+        description:
+          type: string
+          description: The Pokemon's standard or translated description
+          example: It was created by a scientist after years of horrific gene splicing and DNA engineering experiments.
+        habitat:
+          type: string
+          description: The Pokemon's habitat
+          example: rare
+        isLegendary:
+          type: boolean
+          description: Whether the Pokemon is legendary
+          example: true
+      required:
+        - name
+        - description
+        - habitat
+        - isLegendary
