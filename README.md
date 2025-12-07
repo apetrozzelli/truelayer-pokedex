@@ -3,7 +3,7 @@
 ## TrueLayer's Software Engineering Challenge - Alessandro Petrozzelli
 
 This repository, https://github.com/apetrozzelli/truelayer-pokedex, implements the TrueLayer's Software Engineering code challenge.
-The documentation is available as a PDF at [/doc/TrueLayer-_Software_Engineering_Challenge.pdf](./doc/TrueLayer_Software_Engineering_Challenge.pdf).
+The documentation is available as a PDF at [/doc/TrueLayer_Software_Engineering_Challenge.pdf](./doc/TrueLayer_Software_Engineering_Challenge.pdf).
 
 The project aims at documenting the process and the decisions I made through [Architectural Decision Records](https://adr.github.io/): you can read them in the [doc/adr](./doc/adr/) folder.
 
