@@ -20,3 +20,5 @@ Benefits:
     * Code generation can be even customized in order to adhere to the company's policies or preferred frameworks/libraries
 * well known among developer base and good support for the foreseeable future
 * Service deployment can be performed earlier in order to integrate it earlier with the service's API user, even before the implementation has been completed.
+
+The API definition is available at [src/main/resources/openapi.yml](../../src/main/resources/openapi.yml).
