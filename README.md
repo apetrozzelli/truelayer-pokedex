@@ -11,6 +11,44 @@ You can also use GitHub Codespaces to contribute to the project clicking on the 
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/apetrozzelli/truelayer-pokedex?quickstart=1)
 
+## How to build and run it
+
+### If you use GitHub Codespaces or VSCode and the Dev Container
+
+Everything is already setup for you to run the build steps with:
+
+```
+./mvnw clean verify
+```
+
+When you want to execute the service, just run (assuming the version you just built is *0.0.1-SNAPSHOT*):
+
+```
+java -jar target/pokedex-0.0.1-SNAPSHOT.jar
+```
+
+> This command will start the server and keep it running until you hit CTRL+C.
+
+Just point your browser to e.g.: http://localhost:5000/pokemon/translated/Alessandro or play with the [provided HTTPie Collection](./doc/HTTPIE_COLLECTION.md).
+
+### If you wish to use Docker on your host
+
+TODO.
+
+### If you wish to use your own development environment on the host
+
+TODO.
+
+### For developers
+
+To debug the server just run (hot-reload included):
+
+```
+./mvnw spring-boot:run
+```
+
+## Assignment details
+
 ## Preparation steps
 
 1. Assuming [GitHub](https://cli.github.com/) CLI is already available in the environment, you can create a new repo just replying to a few questions:
@@ -29,3 +67,4 @@ gh repo create
     ```
     gh auth login
     ```
+5. Let's start coding the solution for the assignment while documenting the process.
