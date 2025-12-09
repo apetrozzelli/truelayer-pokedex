@@ -37,7 +37,9 @@ TODO.
 
 ### If you wish to use your own development environment on the host
 
-TODO.
+Requirements: JDK 25 installed and JAVA_HOME properly configured, e.g.: [Temurin 25](https://adoptium.net/temurin/releases/?version=25).
+
+Then you can execute the exact same steps explained previously in the "If you use GitHub Codespaces or VSCode and the Dev Container" section.
 
 ### For developers
 
@@ -68,3 +70,5 @@ gh repo create
     gh auth login
     ```
 5. Let's start coding the solution for the assignment while documenting the process.
+
+    5.1 Implemented the "Endpoint 1 - Basic Pokemon Information"

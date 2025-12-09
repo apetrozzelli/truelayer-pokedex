@@ -6,10 +6,30 @@
     "configurations": [
         {
             "type": "java",
-            "name": "DemoApplication",
+            "name": "PokedexApplication",
             "request": "launch",
-            "mainClass": "me.alessandropetrozzelli.truelayer.pokedex.DemoApplication",
+            "mainClass": "me.alessandropetrozzelli.truelayer.pokedex.PokedexApplication",
             "projectName": "pokedex"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-PokedexApplication<pokedex>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "me.alessandropetrozzelli.truelayer.pokedex.PokedexApplication",
+            "projectName": "pokedex",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-DemoApplication<pokedex>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "me.alessandropetrozzelli.truelayer.pokedex.DemoApplication",
+            "projectName": "pokedex",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
         }
     ]
 }
