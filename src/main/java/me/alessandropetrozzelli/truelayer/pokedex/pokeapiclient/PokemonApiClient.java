@@ -4,7 +4,7 @@ import java.util.Optional;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 import org.springframework.web.reactive.function.client.WebClient;
 import org.springframework.web.reactive.function.client.WebClientResponseException;
 
@@ -16,7 +16,7 @@ import me.alessandropetrozzelli.truelayer.pokedex.model.Pokemon;
  * This service handles all interactions with the PokéAPI REST endpoints,
  * including fetching Pokemon information and species data.
  */
-@Service
+@Component
 public class PokemonApiClient {
     
     private static final String PREFERRED_LANGUAGE_EN = "en";
