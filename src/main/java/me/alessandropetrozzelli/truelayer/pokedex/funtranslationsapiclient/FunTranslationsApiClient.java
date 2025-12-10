@@ -4,21 +4,26 @@ import java.util.Optional;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.util.LinkedMultiValueMap;
+import org.springframework.web.reactive.function.BodyInserters;
 import org.springframework.web.reactive.function.client.WebClient;
 
 /**
- * Component responsible for translating english text to either Shakespeare or Yoda.
+ * Component responsible for translating english text to either Shakespeare or
+ * Yoda.
  * 
- * This component handles all interactions with the FunTranslations API endpoints.
-  */
+ * This component handles all interactions with the FunTranslations API
+ * endpoints.
+ */
 abstract class FunTranslationsApiClient implements FunTranslationsInterface {
 
-    private static final String FUNTRANSLATIONS_BASE_URL = "https://api.funtranslations.com/translate";
+    private static final String FUNTRANSLATIONS_BASE_URL = "https://api.funtranslations.com/translate/%s.json";
 
     private static final Logger logger = LoggerFactory.getLogger(FunTranslationsApiClient.class);
 
     private final WebClient webClient;
     private final SupportedTranslationLanguages translationType;
+    private final String translationURL;
 
     protected enum SupportedTranslationLanguages {
         SHAKESPEARE,
@@ -28,18 +33,20 @@ abstract class FunTranslationsApiClient implements FunTranslationsInterface {
     protected FunTranslationsApiClient(WebClient webClient, final SupportedTranslationLanguages translationType) {
         this.webClient = webClient;
         this.translationType = translationType;
+        this.translationURL = String.format(FUNTRANSLATIONS_BASE_URL, translationType.toString().toLowerCase());
     }
 
     @Override
     public Optional<String> getTranslation(final String text) {
         try {
-            logger.debug("Translating text: {}", text);
+            logger.debug("Translating text to {}: {}", translationType, text);
 
-            final String translationURL = FUNTRANSLATIONS_BASE_URL + "/" + translationType.toString().toLowerCase();
+            var map = new LinkedMultiValueMap<String, String>();
+            map.add("text", text);
 
             final FunTranslationsResponse translationResponse = webClient.post()
                     .uri(translationURL)
-                    .bodyValue(text)
+                    .body(BodyInserters.fromMultipartData(map))
                     .retrieve()
                     .bodyToMono(FunTranslationsResponse.class)
                     .block();
@@ -48,11 +55,12 @@ abstract class FunTranslationsApiClient implements FunTranslationsInterface {
                     .flatMap(FunTranslationsResponse::getContents)
                     .flatMap(FunTranslationsResponse.Contents::getTranslated);
 
-            logger.debug("Returning translation: {}", maybeTranslatedText.orElse("NOT TRANSLATED"));
+            logger.debug("Succesfully translated text to {}: {}", translationType, maybeTranslatedText.orElse("NOT TRANSLATED"));
 
             return maybeTranslatedText;
 
         } catch (Exception e) {
+            logger.error("Error translating text to {}, returning untranslated text, reason: {}", translationType, e.getMessage());
             return Optional.empty();
         }
     }
