@@ -15,18 +15,19 @@ import me.alessandropetrozzelli.truelayer.pokedex.service.PokemonService;
 /**
  * REST controller that handles Pokemon-related API endpoints.
  * 
- * Implements the {@link PokemonApi} interface and provides endpoints for retrieving
+ * Implements the {@link PokemonApi} interface and provides endpoints for
+ * retrieving
  * Pokemon information, including regular and translated Pokemon descriptions.
  * 
  * @see PokemonApi
  */
 @RestController
 public class PokedexController implements PokemonApi {
-	
+
 	private final PokemonService pokemonService;
 
 	private static final Logger logger = LoggerFactory.getLogger(PokedexController.class);
-	
+
 	public PokedexController(PokemonService pokemonService) {
 		this.pokemonService = pokemonService;
 	}
@@ -38,7 +39,7 @@ public class PokedexController implements PokemonApi {
 		try {
 			Pokemon pokemon = pokemonService.getPokemon(name);
 
-			logger.trace("Returning Pokemon data: {}", pokemon);
+			logger.trace("Returning Pokemon: {}", pokemon);
 
 			return ResponseEntity.ok(pokemon);
 		} catch (PokemonNotFoundException e) {
@@ -52,7 +53,20 @@ public class PokedexController implements PokemonApi {
 
 	@Override
 	public ResponseEntity<Pokemon> getTranslatedPokemon(@PathVariable("name") String name) {
-		// TODO: Implement logic to fetch Pokemon by name and translate description
-		return ResponseEntity.ok(new Pokemon(name, "Not implemented yet (translated)", "Unknown", false));
+		logger.trace("Received request for translated Pokemon: {}", name);
+
+		try {
+			Pokemon pokemon = pokemonService.getTranslatedPokemon(name);
+
+			logger.trace("Returning Pokemon translated: {}", pokemon);
+
+			return ResponseEntity.ok(pokemon);
+		} catch (PokemonNotFoundException e) {
+			logger.trace("Returning Pokemon not found: {}", name);
+			return ResponseEntity.notFound().build();
+		} catch (PokemonServiceException e) {
+			logger.trace("Returning Pokemon internal server error: {}", name);
+			return ResponseEntity.internalServerError().build();
+		}
 	}
 }
