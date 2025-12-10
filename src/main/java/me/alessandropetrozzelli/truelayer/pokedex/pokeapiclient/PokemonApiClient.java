@@ -40,7 +40,7 @@ public class PokemonApiClient {
      */
     public Pokemon getPokemon(String name) throws PokemonNotFoundException, PokemonServiceException {
         try {
-            logger.debug("Fetching Pokemon data for: {}", name);
+            logger.debug("getPokemon - fetching Pokemon: {}", name);
             
             final String speciesUrl = POKEAPI_BASE_URL + "/pokemon-species/" + name.toLowerCase();
             PokemonSpeciesResponse species = webClient.get()
@@ -50,7 +50,7 @@ public class PokemonApiClient {
                 .block();
             
             if (species == null) {
-                logger.debug("Could not find Pokemon by name: {}", name);
+                logger.debug("getPokemon - could not find Pokemon: {}", name);
                 throw new PokemonNotFoundException("Pokemon not found: " + name);
             }
             
@@ -66,7 +66,7 @@ public class PokemonApiClient {
                 isLegendary
             );
             
-            logger.debug("Successfully fetched Pokemon: {}", pokemon);
+            logger.debug("getPokemon - successfully fetched Pokemon: {}", pokemon);
             return pokemon;
             
         } catch (WebClientResponseException.NotFound e) {

@@ -53,15 +53,7 @@ public class PokemonService {
      * @throws PokemonServiceException  if there's an error calling the API
      */
     public Pokemon getPokemon(String name) throws PokemonNotFoundException, PokemonServiceException {
-        try {
-            return pokemonApiClient.getPokemon(name);
-        } catch (PokemonNotFoundException e) {
-            logger.debug("Could not find Pokemon by name: {}", name);
-            throw e;
-        } catch (PokemonServiceException e) {
-            logger.error("Error calling PokéAPI for Pokemon: {}", name, e);
-            throw e;
-        }
+        return pokemonApiClient.getPokemon(name);
     }
 
     private UnaryOperator<Pokemon> tryTranslateToYoda() {
@@ -104,22 +96,14 @@ public class PokemonService {
      *                                  Pokemon or translating its description
      */
     public Pokemon getTranslatedPokemon(String name) throws PokemonNotFoundException, PokemonServiceException {
-        try {
-            Pokemon pokemon = pokemonApiClient.getPokemon(name);
+        Pokemon pokemon = pokemonApiClient.getPokemon(name);
 
-            if (requiresYodaTranslationPolicy.test(pokemon)) {
-                logger.debug("Translating description to Yoda for Pokemon: {}", name);
-                return tryTranslateToYoda().apply(pokemon);
-            } else {
-                logger.debug("Translating description to Shakespeare for Pokemon: {}", name);
-                return tryTranslateToShakespeare().apply(pokemon);
-            }
-        } catch (PokemonNotFoundException e) {
-            logger.debug("Could not find Pokemon by name: {}", name);
-            throw e;
-        } catch (PokemonServiceException e) {
-            logger.error("Error calling PokéAPI for Pokemon: {}", name, e);
-            throw e;
+        if (requiresYodaTranslationPolicy.test(pokemon)) {
+            logger.debug("getTranslatedPokemon - translating description to Yoda for Pokemon: {}", name);
+            return tryTranslateToYoda().apply(pokemon);
+        } else {
+            logger.debug("getTranslatedPokemon - translating description to Shakespeare for Pokemon: {}", name);
+            return tryTranslateToShakespeare().apply(pokemon);
         }
     }
 }

@@ -34,38 +34,38 @@ public class PokedexController implements PokemonApi {
 
 	@Override
 	public ResponseEntity<Pokemon> getPokemon(@PathVariable("name") String name) {
-		logger.trace("Received request for Pokemon: {}", name);
+		logger.debug("getPokemon - request received: {}", name);
 
 		try {
 			Pokemon pokemon = pokemonService.getPokemon(name);
 
-			logger.trace("Returning Pokemon: {}", pokemon);
+			logger.debug("getPokemon - returning: {}", pokemon);
 
 			return ResponseEntity.ok(pokemon);
 		} catch (PokemonNotFoundException e) {
-			logger.trace("Returning Pokemon not found: {}", name);
+			logger.debug("getPokemon - not found: {}", name);
 			return ResponseEntity.notFound().build();
 		} catch (PokemonServiceException e) {
-			logger.trace("Returning Pokemon internal server error: {}", name);
+			logger.debug("getPokemon - returning internal server error: {}", e.getMessage());
 			return ResponseEntity.internalServerError().build();
 		}
 	}
 
 	@Override
 	public ResponseEntity<Pokemon> getTranslatedPokemon(@PathVariable("name") String name) {
-		logger.trace("Received request for translated Pokemon: {}", name);
+		logger.debug("getTranslatedPokemon -  request received: {}", name);
 
 		try {
 			Pokemon pokemon = pokemonService.getTranslatedPokemon(name);
 
-			logger.trace("Returning Pokemon translated: {}", pokemon);
+			logger.debug("getTranslatedPokemon -  returning: {}", pokemon);
 
 			return ResponseEntity.ok(pokemon);
 		} catch (PokemonNotFoundException e) {
-			logger.trace("Returning Pokemon not found: {}", name);
+			logger.debug("getTranslatedPokemon -  returning not found: {}", name);
 			return ResponseEntity.notFound().build();
 		} catch (PokemonServiceException e) {
-			logger.trace("Returning Pokemon internal server error: {}", name);
+			logger.debug("getTranslatedPokemon -  returning internal server error: {}", e.getMessage());
 			return ResponseEntity.internalServerError().build();
 		}
 	}
