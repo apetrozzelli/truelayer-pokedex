@@ -6,6 +6,7 @@ import java.util.function.UnaryOperator;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
 import me.alessandropetrozzelli.truelayer.pokedex.model.Pokemon;
@@ -52,6 +53,7 @@ public class PokemonService {
      * @throws PokemonNotFoundException if the Pokemon is not found
      * @throws PokemonServiceException  if there's an error calling the API
      */
+    @Cacheable("pokemons")
     public Pokemon getPokemon(String name) throws PokemonNotFoundException, PokemonServiceException {
         return pokemonApiClient.getPokemon(name);
     }
@@ -95,7 +97,9 @@ public class PokemonService {
      * @throws PokemonServiceException  if an error occurs while retrieving the
      *                                  Pokemon or translating its description
      */
+    @Cacheable("translatedPokemons")
     public Pokemon getTranslatedPokemon(String name) throws PokemonNotFoundException, PokemonServiceException {
+		//TODO: consider merging with getPokemon to reduce code duplication and benefit from the cache
         Pokemon pokemon = pokemonApiClient.getPokemon(name);
 
         if (requiresYodaTranslationPolicy.test(pokemon)) {

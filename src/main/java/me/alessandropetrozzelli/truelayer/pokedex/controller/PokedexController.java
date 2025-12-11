@@ -45,7 +45,8 @@ public class PokedexController implements PokemonApi {
 		} catch (PokemonNotFoundException e) {
 			logger.debug("getPokemon - not found: {}", name);
 			return ResponseEntity.notFound().build();
-		} catch (PokemonServiceException e) {
+		} catch (Exception e) {
+			//catches everything to not expose internal exception details
 			logger.debug("getPokemon - returning internal server error: {}", e.getMessage());
 			return ResponseEntity.internalServerError().build();
 		}
@@ -64,7 +65,8 @@ public class PokedexController implements PokemonApi {
 		} catch (PokemonNotFoundException e) {
 			logger.debug("getTranslatedPokemon -  returning not found: {}", name);
 			return ResponseEntity.notFound().build();
-		} catch (PokemonServiceException e) {
+		} catch (Exception e) {
+			//catches everything to not expose internal exception details
 			logger.debug("getTranslatedPokemon -  returning internal server error: {}", e.getMessage());
 			return ResponseEntity.internalServerError().build();
 		}
