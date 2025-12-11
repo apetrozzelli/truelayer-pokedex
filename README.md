@@ -32,7 +32,13 @@ Just point your browser to e.g.: http://localhost:5000/pokemon/translated/Alessa
 
 ### If you wish to use Docker on your host
 
-TODO.
+Just execute the following commands in order:
+```
+# build the code and tag the image as pokedex:latest
+docker build -t pokedex:latest .
+# execute the container and bind port 5000 on the host to the 5000 in the container
+docker run -p 5000:5000 pokedex:latest
+```
 
 ### If you wish to use your own development environment on the host
 
@@ -71,3 +77,4 @@ gh repo create
 5. Let's start coding the solution for the assignment while documenting the process.
 
     5.1 Implemented the "Endpoint 1 - Basic Pokemon Information"
+    5.2 Implemented the "Endpoint 2 - Translated Pokemon Description"
