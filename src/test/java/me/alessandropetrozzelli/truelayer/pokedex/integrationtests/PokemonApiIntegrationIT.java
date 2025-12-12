@@ -65,4 +65,28 @@ class PokemonApiIntegrationIT {
         );
     }
 
+    @Test
+    @DisplayName("Should return translated description for legendary Pokemon (Yoda)")
+    void testGetTranslatedPokemonLegendary() throws PokemonNotFoundException, PokemonServiceException {
+        Pokemon translated = pokemonService.getTranslatedPokemon("mewtwo");
+
+        assertNotNull(translated, "Translated Pokemon should not be null");
+        assertEquals("mewtwo", translated.getName(), "Pokemon name should be mewtwo");
+        assertNotNull(translated.getDescription(), "Translated description should not be null");
+        assertFalse(translated.getDescription().isBlank(), "Translated description should not be blank");
+        assertTrue(translated.getIsLegendary(), "Mewtwo should be legendary");
+    }
+
+    @Test
+    @DisplayName("Should return translated description for non-legendary Pokemon (Shakespeare)")
+    void testGetTranslatedPokemonNonLegendary() throws PokemonNotFoundException, PokemonServiceException {
+        // Pikachu is typically non-legendary; this exercises the Shakespeare branch
+        Pokemon translated = pokemonService.getTranslatedPokemon("pikachu");
+
+        assertNotNull(translated, "Translated Pokemon should not be null");
+        assertEquals("pikachu", translated.getName(), "Pokemon name should be pikachu");
+        assertNotNull(translated.getDescription(), "Translated description should not be null");
+        assertFalse(translated.getDescription().isBlank(), "Translated description should not be blank");
+    }
+
 }

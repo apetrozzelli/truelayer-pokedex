@@ -9,7 +9,6 @@ import org.springframework.web.bind.annotation.RestController;
 import me.alessandropetrozzelli.truelayer.pokedex.api.PokemonApi;
 import me.alessandropetrozzelli.truelayer.pokedex.model.Pokemon;
 import me.alessandropetrozzelli.truelayer.pokedex.pokeapiclient.PokemonNotFoundException;
-import me.alessandropetrozzelli.truelayer.pokedex.pokeapiclient.PokemonServiceException;
 import me.alessandropetrozzelli.truelayer.pokedex.service.PokemonService;
 
 /**
@@ -46,7 +45,7 @@ public class PokedexController implements PokemonApi {
 			logger.debug("getPokemon - not found: {}", name);
 			return ResponseEntity.notFound().build();
 		} catch (Exception e) {
-			//catches everything to not expose internal exception details
+			// catches everything to not expose internal exception details
 			logger.debug("getPokemon - returning internal server error: {}", e.getMessage());
 			return ResponseEntity.internalServerError().build();
 		}
@@ -66,7 +65,7 @@ public class PokedexController implements PokemonApi {
 			logger.debug("getTranslatedPokemon -  returning not found: {}", name);
 			return ResponseEntity.notFound().build();
 		} catch (Exception e) {
-			//catches everything to not expose internal exception details
+			// catches everything to not expose internal exception details
 			logger.debug("getTranslatedPokemon -  returning internal server error: {}", e.getMessage());
 			return ResponseEntity.internalServerError().build();
 		}

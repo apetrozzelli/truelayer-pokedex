@@ -99,7 +99,8 @@ public class PokemonService {
      */
     @Cacheable("translatedPokemons")
     public Pokemon getTranslatedPokemon(String name) throws PokemonNotFoundException, PokemonServiceException {
-		//TODO: consider merging with getPokemon to reduce code duplication and benefit from the cache
+        // TODO: consider merging with getPokemon to reduce code duplication and benefit
+        // from the cache
         Pokemon pokemon = pokemonApiClient.getPokemon(name);
 
         if (requiresYodaTranslationPolicy.test(pokemon)) {
