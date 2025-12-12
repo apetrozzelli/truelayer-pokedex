@@ -7,7 +7,7 @@ import java.util.Optional;
 /**
  * Represents the response from the Fun Translations API endpoint.
  */
-public class FunTranslationsResponse {
+class FunTranslationsResponse {
 
     @JsonProperty("success")
     private Success success;
@@ -19,7 +19,7 @@ public class FunTranslationsResponse {
     private ErrorInfo error;
 
     public Optional<Success> getSuccess() {
-        return Optional.of(success);
+        return Optional.ofNullable(success);
     }
 
     public void setSuccess(Success success) {
@@ -27,7 +27,7 @@ public class FunTranslationsResponse {
     }
 
     public Optional<Contents> getContents() {
-        return Optional.of(contents);
+        return Optional.ofNullable(contents);
     }
 
     public void setContents(Contents contents) {
@@ -35,7 +35,7 @@ public class FunTranslationsResponse {
     }
 
     public Optional<ErrorInfo> getError() {
-        return Optional.of(error);
+        return Optional.ofNullable(error);
     }
 
     public void setError(ErrorInfo error) {
@@ -49,8 +49,8 @@ public class FunTranslationsResponse {
         @JsonProperty("total")
         private Integer total;
 
-        public Integer getTotal() {
-            return total;
+        public Optional<Integer> getTotal() {
+            return Optional.ofNullable(total);
         }
 
         public void setTotal(Integer total) {
@@ -61,7 +61,7 @@ public class FunTranslationsResponse {
     /**
      * Represents the contents object containing the translation results.
      */
-    public class Contents {
+    public static class Contents {
         @JsonProperty("translated")
         private String translated;
 
@@ -107,8 +107,8 @@ public class FunTranslationsResponse {
         @JsonProperty("message")
         private String message;
 
-        public Integer getCode() {
-            return code;
+        public Optional<Integer> getCode() {
+            return Optional.ofNullable(code);
         }
 
         public void setCode(Integer code) {

@@ -15,7 +15,7 @@ import org.springframework.web.reactive.function.client.WebClient;
  * This component handles all interactions with the FunTranslations API
  * endpoints.
  */
-abstract class FunTranslationsApiClient implements FunTranslationsInterface {
+class FunTranslationsApiClient implements FunTranslationsInterface {
 
     private static final String FUNTRANSLATIONS_BASE_URL = "https://api.funtranslations.com/translate/%s.json";
 
@@ -51,18 +51,28 @@ abstract class FunTranslationsApiClient implements FunTranslationsInterface {
                     .bodyToMono(FunTranslationsResponse.class)
                     .block();
 
-            final Optional<String> maybeTranslatedText = Optional.ofNullable(translationResponse)
-                    .flatMap(FunTranslationsResponse::getContents)
-                    .flatMap(FunTranslationsResponse.Contents::getTranslated);
+            final Optional<String> maybeTranslatedText = getTranslatedTextWhenSuccessfull(translationResponse);
 
-            logger.debug("Succesfully translated text to {}: {}", translationType, maybeTranslatedText.orElse("NOT TRANSLATED"));
+            logger.debug("Succesfully translated text to {}: {}", translationType,
+                    maybeTranslatedText.orElse("NOT TRANSLATED"));
 
             return maybeTranslatedText;
 
         } catch (Exception e) {
-            logger.error("Error translating text to {}, returning untranslated text, reason: {}", translationType, e.getMessage());
+            logger.error("Error translating text to {}, returning untranslated text, reason: {}", translationType,
+                    e.getMessage());
             return Optional.empty();
         }
+    }
+
+    Optional<String> getTranslatedTextWhenSuccessfull(final FunTranslationsResponse translationResponse) {
+        final Optional<String> maybeTranslatedText = Optional.ofNullable(translationResponse)
+                .filter((r) -> r.getSuccess().isPresent())
+                .filter((r) -> r.getSuccess().get().getTotal().isPresent())
+                .filter((r) -> r.getSuccess().get().getTotal().get() == 1)
+                .flatMap(FunTranslationsResponse::getContents)
+                .flatMap(FunTranslationsResponse.Contents::getTranslated);
+        return maybeTranslatedText;
     }
 
 }
